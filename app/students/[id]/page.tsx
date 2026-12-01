@@ -841,6 +841,7 @@ async function saveStudentNotes() {
                       <option value={status} key={status}>{status}</option>
                     ))}
                   </select>
+                  <small>Active reflects course enrollment statuses. Other profile statuses override the overall display.</small>
                 </label>
               </div>
 
