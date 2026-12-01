@@ -11,6 +11,7 @@ import OrbitNavIcon from "../components/OrbitNavIcon";
 import OrbitDeleteButton from "../components/ui/OrbitDeleteButton";
 import { CRM_LEAD_COUNTRIES } from "../lib/crmRegionalOptions.mjs";
 import { DEFAULT_STUDENT_DIAL_CODE, formatStudentPhone } from "../lib/studentPhone.mjs";
+import { visibleStudentStatus } from "../lib/studentEnrollmentStatus.mjs";
 
 const supabase = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -203,6 +204,21 @@ export default function StudentsPage() {
     return map;
   }, [enrollments]);
 
+  // Directory status is the enrolment-derived operational status, not merely
+  // the independent Active student profile flag.
+  const statusByStudent = useMemo(() => {
+    const statuses=new Map<string,string[]>();
+    for (const enrollment of enrollments) {
+      const list=statuses.get(enrollment.student_id)||[];
+      list.push(enrollment.status);
+      statuses.set(enrollment.student_id,list);
+    }
+    return new Map(students.map(student=>[
+      student.id,
+      visibleStudentStatus(student.status,statuses.get(student.id)||[])
+    ]));
+  },[students,enrollments]);
+
   const filteredStudents = useMemo(() => {
     const q = search.trim().toLowerCase();
     if (!q) return students;
@@ -228,7 +244,7 @@ export default function StudentsPage() {
   // School/advanced maths all belong to the Math programme.
   const programmeStats = useMemo(() => {
     const activeStudentIds = new Set(students.filter(
-      student => student.status?.toLowerCase() === "active"
+      student => statusByStudent.get(student.id)?.toLowerCase() === "active"
     ).map(student => student.id));
     const ids: Record<"math" | "aiedge" | "coding4ai", Set<string>> = {
       math: new Set<string>(), aiedge: new Set<string>(), coding4ai: new Set<string>(),
@@ -241,7 +257,7 @@ export default function StudentsPage() {
       else if (/^(math|ap\b|sat\b|psat\b|algebra|geometry|calculus|pre.?calculus|statistics)/.test(course)) ids.math.add(row.student_id);
     }
     return {math:ids.math.size,aiedge:ids.aiedge.size,coding4ai:ids.coding4ai.size};
-  }, [students,enrollments]);
+  }, [students,enrollments,statusByStudent]);
 
   function selectLead(leadId: string) {
     if (!leadId) {
@@ -422,7 +438,7 @@ export default function StudentsPage() {
             <small>Active students enrolled</small>
           </div>
         </section>
-        <p className={visual.statNote}>Each student is counted once per programme, even when enrolled in multiple levels. {loading ? "" : `${students.length} student profiles total · ${students.filter(s => s.status?.toLowerCase() === "active").length} active.`}</p>
+        <p className={visual.statNote}>Each student is counted once per programme, even when enrolled in multiple levels. {loading ? "" : `${students.length} student profiles total · ${students.filter(s => statusByStudent.get(s.id) === "Active").length} active.`}</p>
 
         {message && <div className={styles.message} role="status">{message}</div>}
 
@@ -466,7 +482,7 @@ export default function StudentsPage() {
                     <td>{[student.parent_first_name, student.parent_last_name].filter(Boolean).join(" ") || "—"}</td>
                     <td>{student.email || "—"}<small>{student.phone || "—"}</small></td>
                     <td>{(coursesByStudent.get(student.id) || ["—"]).map((course) => <small key={course}>{course}</small>)}</td>
-                    <td><span className={styles.badge}>{student.status}</span></td>
+                    <td><span className={styles.badge}>{statusByStudent.get(student.id) || student.status}</span></td>
                     {canDelete && (
                       <td>
                         <div className={styles.rowActions}>

@@ -5,6 +5,7 @@ import { createClient } from "@supabase/supabase-js";
 import { useParams, useRouter } from "next/navigation";
 import OrbitSidebar from "../../components/OrbitSidebar";
 import { COURSE_OPTIONS, GRADES } from "../../lib/orbitCourses";
+import { ENROLLMENT_STATUSES, PROFILE_STATUSES, visibleStudentStatus } from "../../lib/studentEnrollmentStatus.mjs";
 import styles from "../../lms.module.css";
 
 const supabase = createClient(
@@ -214,6 +215,13 @@ setStudentNotes(
     setLoading(false);
   }
 
+  // The directory and detail page must show the same lifecycle for a student
+  // with one or multiple courses. A deliberate non-Active profile status wins.
+  const studentDisplayStatus=useMemo(
+    ()=>visibleStudentStatus(student?.status,enrollments.map(row=>row.status)),
+    [student,enrollments]
+  );
+
   const studentBatches = useMemo(() => {
     const ids = new Set(batchIds);
     return batches.filter((batch) => ids.has(batch.id));
@@ -386,7 +394,7 @@ async function saveStudentNotes() {
             <p className={styles.kicker}>LMS · STUDENT PROFILE</p>
             <h1>{student.student_name}</h1>
             <p className={styles.subtitle}>
-              {student.grade || "No grade"} · {student.status}
+              {student.grade || "No grade"} · {studentDisplayStatus}
             </p>
           </div>
 
@@ -468,7 +476,7 @@ async function saveStudentNotes() {
               </div>
               <div>
                 <span>Status</span>
-                <strong>{student.status}</strong>
+                <strong>{studentDisplayStatus}</strong>
               </div>
             </div>
           </div>
@@ -618,10 +626,9 @@ async function saveStudentNotes() {
                               updateEnrollmentStatus(row, e.target.value)
                             }
                           >
-                            <option>Active</option>
-                            <option>Paused</option>
-                            <option>Completed</option>
-                            <option>Cancelled</option>
+                            {ENROLLMENT_STATUSES.map(status=>(
+                              <option value={status} key={status}>{status}</option>
+                            ))}
                           </select>
                         </td>
                       )}
@@ -823,18 +830,18 @@ async function saveStudentNotes() {
                 </label>
 
                 <label>
-                  <span>Status</span>
+                  <span>Profile Status (manual override)</span>
                   <select
                     value={edit.status}
                     onChange={(e) =>
                       setEdit({ ...edit, status: e.target.value })
                     }
                   >
-                    <option>Active</option>
-                    <option>Paused</option>
-                    <option>Completed</option>
-                    <option>Inactive</option>
+                    {PROFILE_STATUSES.map(status=>(
+                      <option value={status} key={status}>{status}</option>
+                    ))}
                   </select>
+                  <small>Active reflects course enrollment statuses. Other profile statuses override the overall display.</small>
                 </label>
               </div>
 
