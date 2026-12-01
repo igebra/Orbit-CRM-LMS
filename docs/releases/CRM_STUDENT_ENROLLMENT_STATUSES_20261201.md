@@ -18,3 +18,6 @@ The CRM `students.status` column is an independent profile-level status (default
 - Existing enrollment-change actions still update only the selected `student_enrollments` record. `students.status` is left unchanged, preserving profile/account lifecycle and sync rules.
 - Verify active+paused multi-course, all-paused single-course, no course, explicit Inactive manual override, new database values and CRM refresh after saving.
 - CI: Node tests, Next.js build and preview. After database CHECK migration, verify schema constraints and sample status through read-only SQL; release frontend only after build READY.
+
+## CRM→LMS status compatibility
+The existing authenticated LMS sync endpoint supports course values `Active`, `Paused`, `Completed`, and `Cancelled`, and profile values `Active`, `Paused`, `Completed`, and `Inactive`. The CRM sync outbox now maps **course On Break and Inactive → LMS Paused** and **profile On Break → LMS Paused** when sending to LMS. The CRM row, audit event, student status display and manual profile override retain the original values. The current LMS application, database, batch membership, timetable and academic history are not modified. The mapping is reversible on future status changes and uses the existing secure integration endpoint.
