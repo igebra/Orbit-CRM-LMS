@@ -25,6 +25,7 @@ type Props = {
     | "overview"
     | "crm-leads"
     | "crm-demos"
+    | "hubspot-leads"
     | "students"
     | "batches"
     | "sessions"
@@ -41,6 +42,7 @@ const PREFETCH_ROUTES = [
   "/dashboard",
   "/crm/leads",
   "/crm/demos",
+  "/crm/hubspot-leads",
   "/students",
   "/batches",
   "/trainers",
@@ -267,6 +269,14 @@ export default function OrbitSidebar({ email, active }: Props) {
                 </div>
               )}
             </div>
+          )}
+
+          {canSeeCrm && (
+            <button className={active === "hubspot-leads" ? styles.navActive : ""}
+              onClick={() => navigate("/crm/hubspot-leads")}
+              aria-current={active === "hubspot-leads" ? "page" : undefined}>
+              <span className={styles.navIcon}><OrbitNavIcon name="crm" /></span> HubSpot Leads
+            </button>
           )}
 
           {canSeeStudents && (
