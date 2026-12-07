@@ -12,15 +12,15 @@ const PAGE_SIZE=25;
 const READ_SIZE=500;
 type ArchivedLead={
   source_key:string;source_row:number;create_date:string|null;student_name:string|null;
-  grade_first:string|null;grade_second:string|null;email:string|null;phone_number:string|null;
+  grade_second:string|null;email:string|null;phone_number:string|null;
   state_city:string|null;student_country:string|null;partner_id:string|null;
   lead_source:string|null;traffic_source_detail:string|null;
 };
-const FIELDS="source_key,source_row,create_date,student_name,grade_first,grade_second,email,phone_number,state_city,student_country,partner_id,lead_source,traffic_source_detail";
+const FIELDS="source_key,source_row,create_date,student_name,grade_second,email,phone_number,state_city,student_country,partner_id,lead_source,traffic_source_detail";
 const show=(v:string|null)=>v?.trim()||"—";
 const has=(v:string|null)=>Boolean(v?.trim());
 function gradeValues(row:ArchivedLead){
-  return [row.grade_first,row.grade_second].filter((v):v is string=>Boolean(v?.trim())).flatMap(v=>v.split(/[,;]/).map(g=>g.trim()).filter(Boolean));
+  return [row.grade_second].filter((v):v is string=>Boolean(v?.trim())).flatMap(v=>v.split(/[,;]/).map(g=>g.trim()).filter(Boolean));
 }
 
 export default function HubSpotLeadsPage(){
@@ -67,7 +67,7 @@ export default function HubSpotLeadsPage(){
   const filtered=useMemo(()=>{
     const q=search.trim().toLowerCase();
     const phoneQuery=q.replace(/\D/g,"");
-    return rows.filter(r=>(!q||[r.student_name,r.email,r.phone_number,r.state_city,r.student_country,r.partner_id,r.lead_source,r.traffic_source_detail,r.source_key,r.grade_first,r.grade_second].some(v=>v?.toLowerCase().includes(q))||(phoneQuery.length>=4&&r.phone_number?.replace(/\D/g,"").includes(phoneQuery)))
+    return rows.filter(r=>(!q||[r.student_name,r.email,r.phone_number,r.state_city,r.student_country,r.partner_id,r.lead_source,r.traffic_source_detail,r.source_key,r.grade_second].some(v=>v?.toLowerCase().includes(q))||(phoneQuery.length>=4&&r.phone_number?.replace(/\D/g,"").includes(phoneQuery)))
       &&(!grade||gradeValues(r).includes(grade))
       &&(!source||r.lead_source?.trim()===source)
       &&(!contact||(contact==="phone"?has(r.phone_number):contact==="email"?has(r.email):!has(r.phone_number)&&!has(r.email))));
@@ -85,7 +85,7 @@ export default function HubSpotLeadsPage(){
         <button type="button" className={styles.secondaryButton} disabled={loading} onClick={()=>setRefresh(n=>n+1)}>Refresh</button>
       </header>
       <section className={archiveStyles.metrics} aria-label="HubSpot leads summary">
-        {[["Total leads",rows.length],["With phone number",rows.filter(r=>has(r.phone_number)).length],["With email",rows.filter(r=>has(r.email)).length],["With grade details",rows.filter(r=>has(r.grade_first)||has(r.grade_second)).length]].map(([label,value])=>
+        {[["Total leads",rows.length],["With phone number",rows.filter(r=>has(r.phone_number)).length],["With email",rows.filter(r=>has(r.email)).length],["With grade",rows.filter(r=>has(r.grade_second)).length]].map(([label,value])=>
           <div className={styles.statCard} key={label}><span>{label}</span><strong>{loading?"—":value}</strong></div>)}
       </section>
       {error&&<p className={styles.message} role="alert">{error}</p>}
@@ -100,10 +100,10 @@ export default function HubSpotLeadsPage(){
         <p className={archiveStyles.note}>Historical leads · Read-only. Scroll horizontally to see all columns.</p>
         <div className={archiveStyles.tableViewport} tabIndex={0} role="region" aria-label="Historical leads table, scroll to see all columns"><table className={archiveStyles.table}>
           <colgroup>{Array.from({length:11},(_,i)=><col key={i}/>)}</colgroup>
-          <thead><tr><th>S.no.</th><th>Student</th><th>Grade details</th><th>Phone</th><th>Email</th><th>State / City</th><th>Country</th><th>Created date</th><th>Lead source</th><th>Partner ID</th><th>Source detail</th></tr></thead>
+          <thead><tr><th>S.no.</th><th>Student</th><th>Grade</th><th>Phone</th><th>Email</th><th>State / City</th><th>Country</th><th>Created date</th><th>Lead source</th><th>Partner ID</th><th>Source detail</th></tr></thead>
           <tbody>{loading?<tr><td colSpan={11} className={archiveStyles.empty}>Loading HubSpot leads…</td></tr>:visible.length===0?<tr><td colSpan={11} className={archiveStyles.empty}>No matching records.</td></tr>:visible.map((r,i)=>
             <tr key={r.source_key}><td>{(current-1)*PAGE_SIZE+i+1}</td><td><strong>{show(r.student_name)}</strong></td>
-            <td>{show(r.grade_first)}{has(r.grade_second)&&<small>Second grade: {show(r.grade_second)}</small>}</td>
+            <td>{show(r.grade_second)}</td>
             <td>{show(r.phone_number)}</td><td>{show(r.email)}</td><td>{show(r.state_city)}</td><td>{show(r.student_country)}</td><td>{show(r.create_date)}</td><td>{show(r.lead_source)}</td><td>{show(r.partner_id)}</td><td>{show(r.traffic_source_detail)}</td></tr>)}</tbody>
         </table></div>
         <div className={archiveStyles.pagination}><span>{filtered.length?"Showing "+((current-1)*PAGE_SIZE+1)+"–"+Math.min(current*PAGE_SIZE,filtered.length)+" of "+filtered.length:"0 records"}</span>
