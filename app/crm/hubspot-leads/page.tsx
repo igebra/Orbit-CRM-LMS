@@ -89,7 +89,7 @@ export default function HubSpotLeadsPage(){
           <div className={styles.statCard} key={label}><span>{label}</span><strong>{loading?"—":value}</strong></div>)}
       </section>
       {error&&<p className={styles.message} role="alert">{error}</p>}
-      <section className={styles.tableCard}>
+      <section className={archiveStyles.tableCard}>
         <div className={archiveStyles.filters}>
           <label>Search<input type="search" value={search} onChange={e=>{setSearch(e.target.value);setPage(1);}} placeholder="Student, email, phone or location"/></label>
           <label>Grade<select value={grade} onChange={e=>{setGrade(e.target.value);setPage(1);}}><option value="">All grades</option>{grades.map(g=><option key={g}>{g}</option>)}</select></label>
@@ -97,10 +97,11 @@ export default function HubSpotLeadsPage(){
           <label>Contact details<select value={contact} onChange={e=>{setContact(e.target.value);setPage(1);}}><option value="">All records</option><option value="phone">Has phone</option><option value="email">Has email</option><option value="missing">No phone or email</option></select></label>
           <button type="button" className={styles.secondaryButton} onClick={reset}>Reset filters</button>
         </div>
-        <p className={archiveStyles.note}>Imported from the historical master sheet. Both grade columns are retained as supplied. This archive is read-only and does not change active leads, demos or enrollment.</p>
-        <div className={styles.tableWrap}><table className={archiveStyles.table}>
+        <p className={archiveStyles.note}>Historical leads · Read-only. Scroll horizontally to see all columns.</p>
+        <div className={archiveStyles.tableViewport} tabIndex={0} role="region" aria-label="Historical leads table, scroll to see all columns"><table className={archiveStyles.table}>
+          <colgroup>{Array.from({length:11},(_,i)=><col key={i}/>)}</colgroup>
           <thead><tr><th>S.no.</th><th>Student</th><th>Grade details</th><th>Phone</th><th>Email</th><th>State / City</th><th>Country</th><th>Created date</th><th>Lead source</th><th>Partner ID</th><th>Source detail</th></tr></thead>
-          <tbody>{loading?<tr><td colSpan={11} className={styles.empty}>Loading HubSpot leads…</td></tr>:visible.length===0?<tr><td colSpan={11} className={styles.empty}>No matching records.</td></tr>:visible.map((r,i)=>
+          <tbody>{loading?<tr><td colSpan={11} className={archiveStyles.empty}>Loading HubSpot leads…</td></tr>:visible.length===0?<tr><td colSpan={11} className={archiveStyles.empty}>No matching records.</td></tr>:visible.map((r,i)=>
             <tr key={r.source_key}><td>{(current-1)*PAGE_SIZE+i+1}</td><td><strong>{show(r.student_name)}</strong></td>
             <td>{show(r.grade_first)}{has(r.grade_second)&&<small>Second grade: {show(r.grade_second)}</small>}</td>
             <td>{show(r.phone_number)}</td><td>{show(r.email)}</td><td>{show(r.state_city)}</td><td>{show(r.student_country)}</td><td>{show(r.create_date)}</td><td>{show(r.lead_source)}</td><td>{show(r.partner_id)}</td><td>{show(r.traffic_source_detail)}</td></tr>)}</tbody>
