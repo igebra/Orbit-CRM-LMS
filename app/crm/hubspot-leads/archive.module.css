@@ -6,7 +6,34 @@
 .filters input,.filters select{box-sizing:border-box;width:100%;height:40px;border:1px solid #DDD4E8;border-radius:9px;background:#fff;padding:0 10px;font:inherit;color:#493A50;outline:none}
 .filters input:focus,.filters select:focus{border-color:#7759A5;outline:2px solid #7759A5;outline-offset:-1px;box-shadow:none}
 .note{padding:0 16px 12px;margin:0;color:#6C6377;font-size:12px;line-height:1.5}
-.table{min-width:1420px!important}.table td{overflow-wrap:anywhere;max-width:260px}
+/* Independent 11-column directory. Do not inherit the active Leads 9-column sizing. */
+.tableCard{min-width:0;max-width:100%;border:1px solid #E6DEEC;border-radius:14px;background:#fff;overflow:hidden}
+.tableViewport{width:100%;max-width:100%;min-width:0;max-height:62vh;overflow:auto;overscroll-behavior:contain;scrollbar-color:#B9A5D0 #F4EFF8;scrollbar-width:auto;background:#fff}
+.tableViewport:focus-visible{outline:2px solid #7759A5;outline-offset:-2px}
+.tableViewport .table{width:100%;min-width:1480px;max-width:none;table-layout:fixed;border-collapse:separate;border-spacing:0;font-family:var(--font-orbit-body),Inter,sans-serif}
+.table col:nth-child(1){width:48px}
+.table col:nth-child(2){width:150px}
+.table col:nth-child(3){width:112px}
+.table col:nth-child(4){width:155px}
+.table col:nth-child(5){width:230px}
+.table col:nth-child(6){width:140px}
+.table col:nth-child(7){width:70px}
+.table col:nth-child(8){width:115px}
+.table col:nth-child(9){width:145px}
+.table col:nth-child(10){width:145px}
+.table col:nth-child(11){width:170px}
+.tableViewport .table th,.tableViewport .table td{box-sizing:border-box;padding:10px 12px;text-align:left;vertical-align:middle;word-break:normal;overflow-wrap:break-word;color:#493A50;border-bottom:1px solid #EEE8F2;font-size:12px;line-height:1.4}
+.tableViewport .table th{position:sticky;top:0;z-index:1;height:42px;background:#F0ECF5;color:#594765;font-weight:600;white-space:nowrap}
+.tableViewport .table td{height:48px;background:#fff;font-weight:400;white-space:normal}
+.tableViewport .table td:first-child,.tableViewport .table th:first-child{text-align:center;padding-inline:6px}
+.tableViewport .table td:nth-child(4),.tableViewport .table td:nth-child(7),.tableViewport .table td:nth-child(8){white-space:nowrap;overflow-wrap:normal}
+.tableViewport .table td:nth-child(4){white-space:normal;overflow-wrap:break-word}
+.tableViewport .table td strong{font-weight:500}
+.tableViewport .table td small{display:block;margin-top:3px;font-size:11px;color:#786C84;line-height:1.35}
+.tableViewport .table tbody tr:hover td{background:#FBF8FE}
+.tableViewport .table tbody tr:last-child td{border-bottom:0}
+.tableViewport .table td.empty{height:96px;text-align:center;color:#786C84}
+
 .pagination{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;font-size:12px;color:#63566F;border-top:1px solid #EEE8F2;flex-wrap:wrap}
 .pagination>div{display:flex;align-items:center;gap:12px}
 @media(max-width:850px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
