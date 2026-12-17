@@ -1106,7 +1106,7 @@ export default function LeadsPage() {
                       checked={filteredLeads.length > 0 && filteredLeads.every((lead) => selected.has(lead.id))}
                       onChange={toggleAllVisible} disabled={!canManageCrm} />
                   </th>
-                  <th>S.No</th>
+                  <th data-sno>S.No</th>
                   <th>Course</th>
                   <th>Student</th>
                   <th>Parent</th>
@@ -1131,7 +1131,7 @@ export default function LeadsPage() {
                           onChange={() => toggleSelected(lead.id)}
                           disabled={!canManageCrm} />
                       </td>
-                      <td>{index + 1}</td>
+                      <td data-sno>{index + 1}</td>
                       <td>{lead.course_interested || "—"}</td>
                       <td>
                         <strong>{lead.child_name}</strong>

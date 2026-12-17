@@ -889,10 +889,12 @@ main div[class*="tableWrap"] > table td button svg {
 
 
 /* UI-013 · Unified numbering column in all CRM data tables. */
-main table th[data-sno],main table td[data-sno],
-main table :is(th,td)[data-sno]{
-  width:42px;min-width:36px;max-width:48px;text-align:center!important;
-  white-space:nowrap;font-variant-numeric:tabular-nums;
+main table :is(th,td)[data-sno],
+main div[class*="tableWrap"] > table :is(th,td)[data-sno]{
+  box-sizing:border-box;
+  width:56px;min-width:56px;max-width:56px;text-align:center!important;
+  white-space:nowrap;overflow-wrap:normal;word-break:normal;
+  padding-inline:6px;font-variant-numeric:tabular-nums;
   color:#6C6077;font-weight:600;
 }
 
