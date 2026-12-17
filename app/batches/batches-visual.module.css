@@ -1,8 +1,8 @@
 /* BRAND-008 / Batches: clean neutral operations table, no boxed status or table frame. */
-.shell{grid-template-columns:248px minmax(0,1fr);background:#F8FAFB;}
-.main{min-width:0;padding:24px 27px 40px;background:#F8FAFB;overflow-x:hidden;}
+.shell{grid-template-columns:248px minmax(0,1fr);background:#FBFAFF;}
+.main{min-width:0;padding:24px 27px 40px;background:#FBFAFF;overflow-x:hidden;}
 .header{align-items:center;gap:16px;margin-bottom:18px;}
-.header h1{font:700 28px/1.25 var(--font-orbit-heading),sans-serif;color:#263D46;}
+.header h1{font:700 28px/1.25 var(--font-orbit-heading),sans-serif;color:#493A50;}
 .header p{font-family:var(--font-orbit-body),sans-serif;}
 .header button{height:40px;min-height:40px;padding:0 16px;border:1px solid #2459D6;border-radius:10px;background:#2459D6;color:#fff;box-shadow:none;font:600 14px var(--font-orbit-body),sans-serif;cursor:pointer;}
 .header button:hover{background:#1D46AB;}
@@ -11,7 +11,7 @@
 .tableWrap{width:100%;max-width:100%;min-width:0;overflow-x:auto;}
 .tableWrap table{table-layout:fixed;min-width:0!important;width:100%;border-collapse:collapse;}
 .tableWrap th,.tableWrap td{box-sizing:border-box;padding:10px 6px!important;overflow-wrap:anywhere;font:400 12px/1.4 var(--font-orbit-body),sans-serif;vertical-align:middle;}
-.tableWrap th{font-weight:600;background:#F0F4F5;}
+.tableWrap th{font-weight:600;background:#F0ECF5;}
 .tableWrap th:nth-child(1){width:11%}
 .tableWrap th:nth-child(2){width:15%}
 .tableWrap th:nth-child(3){width:11%}
@@ -37,18 +37,18 @@
 /* UI-011 · Batches operations KPIs, separate from held Overview KPI sizing. */
 .batchStats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 8px;}
 .batchStats>div{
-  min-width:0;min-height:107px;padding:15px 17px;border:1px solid #DCE5E8;
+  min-width:0;min-height:107px;padding:15px 17px;border:1px solid #DED7E9;
   border-radius:16px;background:#fff;box-shadow:0 4px 18px rgba(38,61,70,.035);
   display:flex;flex-direction:column;align-items:flex-start;
 }
-.batchStats span{font:600 12px/1.35 var(--font-orbit-body),Inter,sans-serif;color:#263D46;}
-.batchStats strong{display:block;margin:5px 0 3px;font:700 26px/1.15 var(--font-orbit-heading),sans-serif;color:#263D46;}
-.batchStats small{font:400 11px/1.35 var(--font-orbit-body),Inter,sans-serif;color:#52656F;}
+.batchStats span{font:600 12px/1.35 var(--font-orbit-body),Inter,sans-serif;color:#493A50;}
+.batchStats strong{display:block;margin:5px 0 3px;font:700 26px/1.15 var(--font-orbit-heading),sans-serif;color:#493A50;}
+.batchStats small{font:400 11px/1.35 var(--font-orbit-body),Inter,sans-serif;color:#6C6077;}
 .batchStats .allBatches{border-top:3px solid #DDE9FF;background:linear-gradient(180deg,#F5F8FF,#fff 55%);}
-.batchStats .runningBatches{border-top:3px solid #CDE4D7;background:linear-gradient(180deg,#FFF9EA,#fff 55%);}
+.batchStats .runningBatches{border-top:3px solid #DDD0E7;background:linear-gradient(180deg,#FFF9EA,#fff 55%);}
 .batchStats .weekdayBatches{border-top:3px solid #DDD0E7;background:linear-gradient(180deg,#FBF8FE,#fff 55%);}
 .batchStats .weekendBatches{border-top:3px solid #F5E8B8;background:linear-gradient(180deg,#FFF9F4,#fff 55%);}
-.scheduleNote{margin:0 0 14px!important;color:#52656F!important;font:400 11px/1.45 var(--font-orbit-body),Inter,sans-serif!important;}
+.scheduleNote{margin:0 0 14px!important;color:#6C6077!important;font:400 11px/1.45 var(--font-orbit-body),Inter,sans-serif!important;}
 @media(max-width:1100px){.batchStats{grid-template-columns:repeat(2,minmax(0,1fr));}}
 
 
@@ -67,17 +67,17 @@
 /* CRM-only batch programme summary: complements the four existing operational KPIs. */
 .programmeSection{margin:14px 0 17px;min-width:0;}
 .programmeSectionHeader{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:0 0 11px;}
-.programmeSectionHeader h2{margin:0 0 4px;font:600 16px/1.35 var(--font-orbit-heading),sans-serif;color:#263D46;}
-.programmeSectionHeader p{margin:0;font:400 12px/1.5 var(--font-orbit-body),Inter,sans-serif;color:#657681;}
+.programmeSectionHeader h2{margin:0 0 4px;font:600 16px/1.35 var(--font-orbit-heading),sans-serif;color:#493A50;}
+.programmeSectionHeader p{margin:0;font:400 12px/1.5 var(--font-orbit-body),Inter,sans-serif;color:#6C6077;}
 .showAll{border:0;background:transparent;padding:6px;color:#2459D6;cursor:pointer;font:600 12px var(--font-orbit-body),Inter,sans-serif;white-space:nowrap;}
 .showAll:hover{text-decoration:underline;}
 .programmeCards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;}
 .programmeCard{
   position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;
   width:100%;min-width:0;text-align:left;cursor:pointer;
-  padding:15px 18px 13px;border:1px solid #dce5ea;border-bottom:3px solid #dce5ea;
+  padding:15px 18px 13px;border:1px solid #DED7E9;border-bottom:3px solid #DED7E9;
   border-radius:15px;background:#fff;box-shadow:0 5px 18px rgba(38,61,70,.035);
-  color:#263D46;transition:border-color .15s ease,background .15s ease,box-shadow .15s ease;
+  color:#493A50;transition:border-color .15s ease,background .15s ease,box-shadow .15s ease;
 }
 .programmeCard:hover{box-shadow:0 6px 22px rgba(38,61,70,.09);}
 .programmeCard:focus-visible,.showAll:focus-visible,.filteredNotice button:focus-visible{
@@ -88,17 +88,17 @@
 .aiEdgeCard{border-bottom-color:#82B9CD;background:linear-gradient(180deg,#effaff,#fff 70%);}
 .codingCard{border-bottom-color:#C7A7DB;background:linear-gradient(180deg,#faf4ff,#fff 70%);}
 .programmeCardTop{width:100%;display:flex;align-items:center;justify-content:space-between;gap:9px;}
-.programmeCardName{font:600 13px/1.3 var(--font-orbit-body),Inter,sans-serif;color:#263D46;}
+.programmeCardName{font:600 13px/1.3 var(--font-orbit-body),Inter,sans-serif;color:#493A50;}
 .programmeCardMark{display:inline-flex;align-items:center;justify-content:center;
   min-width:27px;height:27px;padding:0 4px;border-radius:9px;background:#f9edd0;color:#946e17;
   font:700 14px/1 var(--font-orbit-heading),sans-serif;
 }
 .aiEdgeCard .programmeCardMark{background:#e7f6fd;color:#2f85a5;font-size:11px;}
 .codingCard .programmeCardMark{background:#f3e7fc;color:#8f5cba;font-size:11px;}
-.programmeCardCount{font:700 29px/1.15 var(--font-orbit-heading),sans-serif;color:#263D46;}
-.programmeCardCaption{font:400 11px/1.35 var(--font-orbit-body),Inter,sans-serif;color:#627680;}
-.otherProgrammesNote{margin:9px 0 0;font:400 11px/1.5 var(--font-orbit-body),Inter,sans-serif;color:#657681;}
-.filteredNotice{margin:0 0 11px;font:500 12px/1.5 var(--font-orbit-body),Inter,sans-serif;color:#52656F;}
+.programmeCardCount{font:700 29px/1.15 var(--font-orbit-heading),sans-serif;color:#493A50;}
+.programmeCardCaption{font:400 11px/1.35 var(--font-orbit-body),Inter,sans-serif;color:#6C6077;}
+.otherProgrammesNote{margin:9px 0 0;font:400 11px/1.5 var(--font-orbit-body),Inter,sans-serif;color:#6C6077;}
+.filteredNotice{margin:0 0 11px;font:500 12px/1.5 var(--font-orbit-body),Inter,sans-serif;color:#6C6077;}
 .filteredNotice button{background:transparent;border:0;padding:2px 4px;cursor:pointer;color:#2459D6;font:600 12px var(--font-orbit-body),Inter,sans-serif;}
 .filteredNotice button:hover{text-decoration:underline;}
 @media(max-width:740px){

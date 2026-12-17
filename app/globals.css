@@ -806,13 +806,13 @@ main div[class*="tableWrap"] > table td {
   word-break: normal;
   border-left: 0;
   border-right: 0;
-  border-bottom: 1px solid #e8eff1;
+  border-bottom: 1px solid #E9E3ED;
 }
 main div[class*="tableWrap"] > table th {
   height: 40px;
   font-weight: 600;
-  color: #263D46;
-  background: #F0F4F5;
+  color: #493A50;
+  background: #F0ECF5;
   white-space: normal;
 }
 main div[class*="tableWrap"] > table tr {
@@ -820,7 +820,7 @@ main div[class*="tableWrap"] > table tr {
   box-shadow: none;
 }
 main div[class*="tableWrap"] > table tbody tr:hover {
-  background: #F8FAFB;
+  background: #FBFAFF;
 }
 main div[class*="tableWrap"] > table td :is(
   [class*="Status"],[class*="status"],[class*="Badge"],[class*="badge"]
@@ -893,7 +893,7 @@ main table th[data-sno],main table td[data-sno],
 main table :is(th,td)[data-sno]{
   width:42px;min-width:36px;max-width:48px;text-align:center!important;
   white-space:nowrap;font-variant-numeric:tabular-nums;
-  color:#52656F;font-weight:600;
+  color:#6C6077;font-weight:600;
 }
 
 /* Orbit CRM Brand Palette v2 — functional blue and soft lavender, pink and yellow. */
@@ -909,7 +909,7 @@ main table :is(th,td)[data-sno]{
   /* Compatibility aliases for older CRM components. */
   --orbit-teal:#2459D6;
   --orbit-teal-dark:#2459D6;
-  --orbit-teal-deep:#263D46;
+  --orbit-teal-deep:#493A50;
   --orbit-teal-soft:#F0EAFB;
   --orbit-aqua:#DDE9FF;
 }
