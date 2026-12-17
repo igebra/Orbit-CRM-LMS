@@ -2,8 +2,8 @@
   min-height: 100vh;
   display: grid;
   grid-template-columns: 270px minmax(0, 1fr);
-  background: linear-gradient(135deg, #f7f7f4 0%, #F4EFFB 100%);
-  color: #263D46;
+  background: linear-gradient(135deg, #FBFAFF 0%, #F4EFFB 100%);
+  color: #493A50;
 }
 
 .sidebar {
@@ -47,7 +47,7 @@
   width: 42px;
   height: 42px;
   border-radius: 14px;
-  background: linear-gradient(135deg, #fff 0%, #d8f3f1 100%);
+  background: linear-gradient(135deg, #fff 0%, #EDE5FA 100%);
   color: #2459D6;
   display: grid;
   place-items: center;
@@ -207,7 +207,7 @@
 
 .subtitle {
   margin: 8px 0 0;
-  color: #6b7b7c;
+  color: #786C84;
 }
 
 .headerActions {
@@ -289,7 +289,7 @@ button.statCard {
 
 .statCard span {
   display: block;
-  color: #6b7b7c;
+  color: #786C84;
   font-size: 13px;
   margin-bottom: 8px;
 }
@@ -321,7 +321,7 @@ button.statCard {
 .selectionBar {
   margin-bottom: 14px;
   padding: 12px 14px;
-  border: 1px solid #b8d4d0;
+  border: 1px solid #C9B5DE;
   border-radius: 15px;
   background: #F4EFFB;
   display: flex;
@@ -361,7 +361,7 @@ button.statCard {
 }
 
 .selectionActions button {
-  border: 1px solid #bfd2cf;
+  border: 1px solid #D8CDE4;
   border-radius: 10px;
   padding: 9px 12px;
   background: #fff;
@@ -383,7 +383,7 @@ button.statCard {
 }
 
 .selectionActions .clearSelection {
-  color: #697c7c;
+  color: #786C84;
 }
 
 .tableCard {
@@ -396,7 +396,7 @@ button.statCard {
 
 .toolbar {
   padding: 14px;
-  border-bottom: 1px solid #e4ebe9;
+  border-bottom: 1px solid #E6DEEC;
   display: flex;
   gap: 10px;
   align-items: center;
@@ -445,18 +445,18 @@ button.statCard {
 
 .tableWrap th {
   padding: 12px 10px;
-  background: #f5f8f7;
-  color: #52656F;
+  background: #F5F0F9;
+  color: #6C6077;
   font-size: 12px;
   font-weight: 700;
   text-align: left;
   white-space: nowrap;
-  border-bottom: 1px solid #e5ecea;
+  border-bottom: 1px solid #E9E3ED;
 }
 
 .tableWrap td {
   padding: 12px 10px;
-  border-bottom: 1px solid #edf1f0;
+  border-bottom: 1px solid #E9E3ED;
   vertical-align: top;
   font-size: 13px;
   font-weight: 400;
@@ -474,7 +474,7 @@ button.statCard {
 
 .tableWrap td small {
   margin-top: 4px;
-  color: #7a8988;
+  color: #85788F;
 }
 
 .duplicateRow {
@@ -528,7 +528,7 @@ button.statCard {
 }
 
 .rowActions button {
-  border: 1px solid #cad8d5;
+  border: 1px solid #D8CDE4;
   border-radius: 8px;
   background: #fff;
   padding: 6px 9px;
@@ -544,7 +544,7 @@ button.statCard {
 
 .empty {
   padding: 45px !important;
-  color: #7a8988;
+  color: #85788F;
   text-align: center !important;
 }
 
@@ -568,7 +568,7 @@ button.statCard {
   padding: 17px;
   border: 1px solid #E3E0ED;
   border-radius: 15px;
-  background: #f9fbfa;
+  background: #FBFAFF;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -578,12 +578,12 @@ button.statCard {
 .importChoice strong {
   display: block;
   margin-bottom: 5px;
-  color: #263D46;
+  color: #493A50;
 }
 
 .importChoice p {
   margin: 0;
-  color: #748484;
+  color: #786C84;
   font-size: 12px;
   line-height: 1.45;
 }
@@ -613,7 +613,7 @@ button.statCard {
   top: 0;
   z-index: 2;
   padding: 20px 24px;
-  border-bottom: 1px solid #e3e9e7;
+  border-bottom: 1px solid #E6DEEC;
   background: rgba(255,255,255,.97);
   display: flex;
   align-items: flex-start;
@@ -627,7 +627,7 @@ button.statCard {
 
 .modalHeader p {
   margin: 6px 0 0;
-  color: #6b7b7c;
+  color: #786C84;
 }
 
 .closeButton {
@@ -635,8 +635,8 @@ button.statCard {
   height: 40px;
   border: 0;
   border-radius: 11px;
-  background: #f0f4f3;
-  color: #263D46;
+  background: #F3EDF9;
+  color: #493A50;
   font-size: 25px;
   cursor: pointer;
 }
@@ -654,7 +654,7 @@ button.statCard {
 .formGrid label > span {
   display: block;
   margin-bottom: 7px;
-  color: #263D46;
+  color: #493A50;
   font-size: 12px;
   font-weight: 800;
 }
@@ -666,7 +666,7 @@ button.statCard {
   border: 1px solid #DDDCEB;
   border-radius: 10px;
   background: #fff;
-  color: #263D46;
+  color: #493A50;
   outline: none;
 }
 
@@ -702,7 +702,7 @@ button.statCard {
   min-width: 58px;
   display: grid;
   place-items: center;
-  background: #f3f7f6;
+  background: #F5F0F9;
   border-right: 1px solid #DDDCEB;
   font-weight: 800;
   color: #2459D6;
@@ -746,7 +746,7 @@ button.statCard {
 .modalFooter {
   margin-top: 20px;
   padding-top: 18px;
-  border-top: 1px solid #e7eceb;
+  border-top: 1px solid #E9E3ED;
   display: flex;
   justify-content: flex-end;
   gap: 10px;
@@ -832,7 +832,7 @@ button.statCard {
 }
 
 .rowActions .followUpButton {
-  border-color: #b8d4d0;
+  border-color: #C9B5DE;
   background: #F4EFFB;
 }
 
@@ -861,7 +861,7 @@ button.statCard {
 }
 
 .followUpUpcoming {
-  background: #eaf5f3;
+  background: #F3EDF9;
   color: #4D61AF;
 }
 
@@ -885,13 +885,13 @@ button.statCard {
 .followUpBody > form {
   padding: 22px 24px;
   overflow-y: auto;
-  border-right: 1px solid #e3ecea;
+  border-right: 1px solid #E6DEEC;
 }
 
 .activityPanel {
   padding: 22px 20px;
   overflow-y: auto;
-  background: #f8fbfa;
+  background: #FBFAFF;
 }
 
 .activityHeading {
@@ -903,12 +903,12 @@ button.statCard {
 }
 
 .activityHeading strong {
-  color: #263D46;
+  color: #493A50;
   font-size: 15px;
 }
 
 .activityHeading span {
-  color: #7a8988;
+  color: #85788F;
   font-size: 11px;
 }
 
@@ -918,7 +918,7 @@ button.statCard {
 }
 
 .activityItem {
-  border: 1px solid #dce8e5;
+  border: 1px solid #E6DEEC;
   border-radius: 12px;
   background: #fff;
   padding: 11px 12px;
@@ -936,19 +936,19 @@ button.statCard {
 }
 
 .activityTop span {
-  color: #84918f;
+  color: #85788F;
   font-size: 10px;
 }
 
 .activityItem p {
   margin: 7px 0;
-  color: #425858;
+  color: #574D64;
   font-size: 12px;
   line-height: 1.45;
 }
 
 .activityItem small {
-  color: #7a8988;
+  color: #85788F;
   font-size: 10px;
 }
 
@@ -956,7 +956,7 @@ button.statCard {
   border: 1px dashed #DDDCEB;
   border-radius: 12px;
   padding: 24px;
-  color: #7a8988;
+  color: #85788F;
   text-align: center;
   font-size: 12px;
 }
@@ -969,17 +969,17 @@ button.statCard {
 
   .followUpBody > form {
     border-right: 0;
-    border-bottom: 1px solid #e3ecea;
+    border-bottom: 1px solid #E6DEEC;
   }
 }
 
 /* BRAND-007: Approved CRM page density and type – no feature or permission changes. */
-.shell{grid-template-columns:248px minmax(0,1fr);background:#F8FAFB;color:#263D46;}
-.main{min-width:0;padding:24px 27px 38px;background:#F8FAFB;overflow-x:hidden;}
+.shell{grid-template-columns:248px minmax(0,1fr);background:#FBFAFF;color:#493A50;}
+.main{min-width:0;padding:24px 27px 38px;background:#FBFAFF;overflow-x:hidden;}
 .header{align-items:center;margin-bottom:17px;gap:16px;}
 .kicker{margin:0 0 5px;font:600 11px var(--font-orbit-body),sans-serif!important;color:#2459D6;letter-spacing:.07em;}
-.header h1{font:700 28px/1.25 var(--font-orbit-heading),sans-serif;color:#263D46;letter-spacing:-.02em;}
-.subtitle{margin:5px 0 0;color:#52656F;font:400 14px/1.4 var(--font-orbit-body),sans-serif;}
+.header h1{font:700 28px/1.25 var(--font-orbit-heading),sans-serif;color:#493A50;letter-spacing:-.02em;}
+.subtitle{margin:5px 0 0;color:#6C6077;font:400 14px/1.4 var(--font-orbit-body),sans-serif;}
 .headerActions{gap:9px;}
 .primaryButton,.secondaryButton,.cancelButton,.refreshButton,.deleteSelected{
   border-radius:10px;font:600 14px var(--font-orbit-body),sans-serif;
@@ -988,26 +988,26 @@ button.statCard {
 .primaryButton{background:#2459D6;border:1px solid #2459D6;color:#fff;}
 .primaryButton:hover{background:#2459D6;border-color:#2459D6;}
 .primaryButton:active{transform:none;box-shadow:none;}
-.secondaryButton,.cancelButton,.refreshButton{background:#fff;border:1px solid #DCE5E8;color:#2459D6;}
+.secondaryButton,.cancelButton,.refreshButton{background:#fff;border:1px solid #DED7E9;color:#2459D6;}
 .statsGrid{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:16px;}
-.statCard{padding:12px 14px;border:1px solid #DCE5E8;border-radius:14px;min-height:88px;background:#fff;box-shadow:0 3px 13px rgba(38,61,70,.035);}
-.statCard span{font:500 12px var(--font-orbit-body),sans-serif;color:#52656F;margin:0 0 6px;}
-.statCard strong{font:700 24px/1.2 var(--font-orbit-heading),sans-serif;color:#263D46;}
+.statCard{padding:12px 14px;border:1px solid #DED7E9;border-radius:14px;min-height:88px;background:#fff;box-shadow:0 3px 13px rgba(38,61,70,.035);}
+.statCard span{font:500 12px var(--font-orbit-body),sans-serif;color:#6C6077;margin:0 0 6px;}
+.statCard strong{font:700 24px/1.2 var(--font-orbit-heading),sans-serif;color:#493A50;}
 .statCard:nth-child(1){border-top:2px solid #DDE9FF;}
 .statCard:nth-child(2){border-top:2px solid #DDD0E7;}
-.statCard:nth-child(3){border-top:2px solid #CDE4D7;}
+.statCard:nth-child(3){border-top:2px solid #DDD0E7;}
 .statCard:nth-child(4){border-top:2px solid #E8C4D9;}
 .statCard:nth-child(5){border-top:2px solid #F5E8B8;}
-.tableCard{border:1px solid #DCE5E8;border-radius:17px;background:#fff;box-shadow:0 3px 14px rgba(38,61,70,.04);}
+.tableCard{border:1px solid #DED7E9;border-radius:17px;background:#fff;box-shadow:0 3px 14px rgba(38,61,70,.04);}
 .toolbar{padding:12px 14px;gap:9px;background:#fff;}
-.toolbar input[type="search"],.toolbar select{font:400 13px var(--font-orbit-body),sans-serif;height:39px;border-color:#DCE5E8;border-radius:9px;}
+.toolbar input[type="search"],.toolbar select{font:400 13px var(--font-orbit-body),sans-serif;height:39px;border-color:#DED7E9;border-radius:9px;}
 .toolbar input[type="search"]{min-width:210px;}
 .tableWrap{overflow-x:auto;max-width:100%;}
 .tableWrap table{min-width:1050px;width:100%;table-layout:auto;}
-.tableWrap th{padding:10px 9px;font:600 12px var(--font-orbit-body),sans-serif;background:#F0F4F5;color:#263D46;white-space:nowrap;}
-.tableWrap td{padding:11px 9px;font:400 13px/1.35 var(--font-orbit-body),sans-serif;color:#263D46;border-color:#edf2f3;vertical-align:middle;}
+.tableWrap th{padding:10px 9px;font:600 12px var(--font-orbit-body),sans-serif;background:#F0ECF5;color:#493A50;white-space:nowrap;}
+.tableWrap td{padding:11px 9px;font:400 13px/1.35 var(--font-orbit-body),sans-serif;color:#493A50;border-color:#F0ECF5;vertical-align:middle;}
 .tableWrap td strong{font-weight:500!important;}
-.tableWrap td small{font:400 11px/1.4 var(--font-orbit-body),sans-serif;color:#52656F;margin-top:3px;}
+.tableWrap td small{font:400 11px/1.4 var(--font-orbit-body),sans-serif;color:#6C6077;margin-top:3px;}
 .rowActions{gap:6px;flex-wrap:wrap;}
 .rowActions button{min-height:30px;padding:5px 8px;font:600 12px var(--font-orbit-body),sans-serif;border-radius:8px;}
 .stageBadge{font:600 11px var(--font-orbit-body),sans-serif;}
@@ -1042,7 +1042,7 @@ button.statCard {
 }
 .tableWrap th{
   height:40px;font-size:12px;white-space:normal;
-  background:#F0F4F5;
+  background:#F0ECF5;
 }
 .tableWrap td{min-height:48px;font-size:12px;line-height:1.4}
 .tableWrap td strong{font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -1069,11 +1069,11 @@ button.statCard {
 .actionToggle:hover{text-decoration:underline}
 .actionToggle:focus-visible{outline:2px solid #2459D6;outline-offset:2px}
 .actionToggle>span{font:600 12px var(--font-orbit-body),sans-serif;display:inline}
-.expandedActionRow{background:#F8FAFB}
-.expandedActionRow:hover{background:#F8FAFB}
-.expandedActionRow>td{padding:10px 15px!important;border-bottom:1px solid #DCE5E8}
+.expandedActionRow{background:#FBFAFF}
+.expandedActionRow:hover{background:#FBFAFF}
+.expandedActionRow>td{padding:10px 15px!important;border-bottom:1px solid #DED7E9}
 .expandedActionContent{display:flex;align-items:center;justify-content:flex-start;gap:16px;flex-wrap:wrap}
-.expandedActionLabel{color:#52656F;font:500 12px var(--font-orbit-body),sans-serif}
+.expandedActionLabel{color:#6C6077;font:500 12px var(--font-orbit-body),sans-serif}
 .expandedActionContent .rowActions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .expandedActionContent .rowActions button{
   border:0!important;border-radius:6px;background:none!important;
@@ -1094,27 +1094,27 @@ button.statCard {
 /* BRAND-008 final Leads consistency: flat rows, clean forms, no boxed labels. */
 .primaryButton,.secondaryButton,.cancelButton,.refreshButton{min-height:40px;height:auto;border-radius:10px;font:600 13px var(--font-orbit-body),sans-serif;box-shadow:none;}
 .statCard{min-height:86px;padding:12px 14px;border-radius:14px;}
-.toolbar :is(input[type="search"],select){height:40px;min-height:40px;font:400 13px var(--font-orbit-body),sans-serif;border-radius:10px;border:1px solid #DCE5E8;color:#263D46;}
+.toolbar :is(input[type="search"],select){height:40px;min-height:40px;font:400 13px var(--font-orbit-body),sans-serif;border-radius:10px;border:1px solid #DED7E9;color:#493A50;}
 .tableWrap{background:transparent;}
 .tableWrap table{border-collapse:collapse;}
-.tableWrap th{font:600 11px/1.45 var(--font-orbit-body),sans-serif;color:#263D46;white-space:normal;text-transform:none;letter-spacing:0;}
+.tableWrap th{font:600 11px/1.45 var(--font-orbit-body),sans-serif;color:#493A50;white-space:normal;text-transform:none;letter-spacing:0;}
 .tableWrap td{font:400 12px/1.45 var(--font-orbit-body),sans-serif;}
-.tableWrap tbody tr:hover{background:#F8FAFB;}
+.tableWrap tbody tr:hover{background:#FBFAFF;}
 .tableWrap .stageBadge{display:inline;background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important;font:600 11px/1.4 var(--font-orbit-body),sans-serif;}
-.selectionBar{border:1px solid #DCE5E8;border-radius:12px;background:#F0F4F5;box-shadow:none;}
+.selectionBar{border:1px solid #DED7E9;border-radius:12px;background:#F0ECF5;box-shadow:none;}
 .message{font:500 12px/1.4 var(--font-orbit-body),sans-serif;border:1px solid #DDD0E7;border-radius:10px;color:#6238AB;background:#F9F3DF;}
-.modal input,.modal select,.modal textarea{border:1px solid #DCE5E8;border-radius:10px;color:#263D46;font:400 13px var(--font-orbit-body),sans-serif;}
+.modal input,.modal select,.modal textarea{border:1px solid #DED7E9;border-radius:10px;color:#493A50;font:400 13px var(--font-orbit-body),sans-serif;}
 .modal :is(input,select){min-height:40px;}
-.modalHeader h2{font:600 20px var(--font-orbit-heading),sans-serif;color:#263D46;}
+.modalHeader h2{font:600 20px var(--font-orbit-heading),sans-serif;color:#493A50;}
 .main :is(button,input,select,textarea):focus-visible{outline:2px solid #2459D6;outline-offset:2px;}
 
 /* BRAND-009 · Lead Management aligned to the current Orbit CRM soft-pastel
    palette. UI-only; preserve Lead workflow, validation, table actions and RLS. */
-.shell{background:#FBFAFF;color:#263D46}
+.shell{background:#FBFAFF;color:#493A50}
 .main{background:#FBFAFF;padding:24px 27px 40px}
 .kicker{color:#8264AB!important}
 .header{margin-bottom:20px}
-.header h1{color:#263D46}
+.header h1{color:#493A50}
 .subtitle{color:#657181}
 .headerActions{gap:10px}
 .primaryButton{
