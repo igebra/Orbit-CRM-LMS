@@ -1,0 +1,109 @@
+/* Opt-in layout only. No existing OrbitSidebar or app stylesheet is modified. */
+:global([data-orbit-compact-layout]) {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  min-height: 100dvh;
+}
+:global([data-orbit-compact-layout]:has(> [data-orbit-sidebar-mode="expanded"])) {
+  grid-template-columns: 248px minmax(0, 1fr);
+}
+.sidebar {
+  box-sizing: border-box;
+  width: 96px;
+  height: 100dvh;
+  position: sticky;
+  top: 0;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 12px 6px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  background: #F3EDF9;
+  color: #493A50;
+  border-right: 1px solid #E0D5ED;
+  font-family: var(--font-orbit-body), Inter, sans-serif;
+}
+.sidebar[data-orbit-sidebar-mode="expanded"] { width: 248px; padding: 16px 12px; }
+.brand, .toggle, .nav button, .signOut {
+  box-sizing: border-box;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  cursor: pointer;
+  border-radius: 10px;
+}
+.brand {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 7px 0;
+}
+.brandMascot { width: 82px; max-width: 100%; height: 30px; object-fit: contain; display: block; }
+.brandCopy small { display: block; font-size: 10px; color: #79688E; }
+.sidebar[data-orbit-sidebar-mode="expanded"] .brand { align-items: flex-start; padding: 6px 12px; }
+.sidebar[data-orbit-sidebar-mode="expanded"] .brandMascot { width: 162px; height: 49px; }
+.toggle { display: flex; width: 100%; align-items: center; justify-content: center; gap: 4px; min-height: 32px; color: #7955A1; font-size: 11px; margin: 3px 0 8px; }
+.toggle > span:first-child { font-size: 16px; line-height: 1; }
+.nav, .crmGroup, .subNav, .adminGroup { display: flex; flex-direction: column; gap: 3px; }
+.nav button, .comingSoon {
+  position: relative;
+  width: 100%;
+  min-height: 54px;
+  padding: 7px 3px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  color: #574564;
+  font-size: 11px;
+  font-weight: 400;
+  text-align: center;
+  line-height: 1.2;
+}
+.navIcon { display: inline-flex; width: 22px; height: 22px; align-items: center; justify-content: center; color: #7955A1; flex: 0 0 22px; }
+.navIcon svg { width: 22px; height: 22px; }
+.navLabel { max-width: 100%; overflow-wrap: anywhere; }
+.nav button:hover, .toggle:hover, .brand:hover, .signOut:hover { background: #E9DFF2; }
+.nav .navActive { background: #DCCBEC; color: #493A50; font-weight: 500; }
+.navActive .navIcon { color: #67408F; }
+.nav button:focus-visible, .toggle:focus-visible, .brand:focus-visible, .signOut:focus-visible { outline: 2px solid #7955A1; outline-offset: 2px; }
+.chevron { font-size: 10px; position: absolute; right: 5px; top: 6px; color: #7955A1; }
+.subNav { background: #FFFFFF; padding: 3px; border-radius: 8px; margin: 0 1px 3px; }
+.nav .subNav button { min-height: 29px; padding: 5px 2px; font-size: 10px; }
+.comingSoon { box-sizing: border-box; opacity: .66; border-radius: 10px; cursor: default; }
+.soon { font-size: 9px; color: #6F596F; }
+.adminGroup { border-top: 1px solid #E0D5ED; padding-top: 6px; margin-top: 4px; }
+.adminLabel { font-size: 9px; color: #79688E; text-align: center; }
+.sidebar[data-orbit-sidebar-mode="compact"] .adminGroup button > span:last-child:not(.navLabel) { position: absolute; top: 2px; right: 3px; }
+.sidebarBottom { margin-top: 10px; border-top: 1px solid #E0D5ED; display: grid; gap: 5px; padding-top: 8px; }
+.userBox { display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 0; }
+.avatar { display: inline-grid; place-items: center; width: 30px; height: 30px; flex: 0 0 30px; border-radius: 50%; background: #DCCBEC; color: #65418D; font-size: 13px; }
+.userDetails { display: none; min-width: 0; }
+.userDetails strong, .userDetails small { display: block; font-size: 12px; font-weight: 400; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.userDetails small { font-size: 10px; color: #79688E; }
+.signOut { display: flex; align-items: center; justify-content: center; gap: 5px; min-height: 32px; font-size: 11px; }
+.signOut > span:first-child { font-size: 18px; }
+.sidebar[data-orbit-sidebar-mode="expanded"] .nav button,
+.sidebar[data-orbit-sidebar-mode="expanded"] .comingSoon { flex-direction: row; justify-content: flex-start; text-align: left; min-height: 42px; padding: 7px 11px; font-size: 13px; gap: 10px; }
+.sidebar[data-orbit-sidebar-mode="expanded"] .subNav { margin-left: 25px; }
+.sidebar[data-orbit-sidebar-mode="expanded"] .chevron { position: static; margin-left: auto; }
+.sidebar[data-orbit-sidebar-mode="expanded"] .adminLabel { text-align: left; padding: 4px 11px; }
+.sidebar[data-orbit-sidebar-mode="expanded"] .userBox { justify-content: flex-start; padding: 5px 8px; }
+.sidebar[data-orbit-sidebar-mode="expanded"] .userDetails { display: block; }
+@media (max-width: 680px) {
+  :global([data-orbit-compact-layout]:has(> [data-orbit-sidebar-mode="expanded"])) { grid-template-columns: 196px minmax(0,1fr); }
+  .sidebar[data-orbit-sidebar-mode="expanded"] { width: 196px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sidebar, .nav button { transition: none; }
+}
+
+
+.toggleLabel, .signOutLabel { white-space: nowrap; }
